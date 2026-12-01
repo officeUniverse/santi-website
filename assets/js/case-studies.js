@@ -357,6 +357,18 @@ window.SANTI_CASE_STUDIES = [
         "alt": "Isiphethu branded ceramic mug concepts"
       },
       {
+        "src": "assets/imgs/projects/isiphethu/site-entrance.jpg",
+        "alt": "Blue-edged Isiphethu sign with a directional arrow beside a site gate"
+      },
+      {
+        "src": "assets/imgs/projects/isiphethu/visitor-pass.jpg",
+        "alt": "Isiphethu visitor badge on a navy lanyard beside a rolled drawing"
+      },
+      {
+        "src": "assets/imgs/projects/isiphethu/water-sampling-kit.jpg",
+        "alt": "Isiphethu sample cooler and two blue-capped bottles beside a water treatment tank"
+      },
+      {
         "src": "assets/imgs/projects/isiphethu/engineering.jpg",
         "alt": "Isiphethu Engineering logo reconstruction study"
       },

@@ -7,7 +7,7 @@
   "orgUrl": "https://www.isiphethu.com/",
   "schemaName": "Isiphethu Group Holdings — Brand Identity",
   "metaTitle": "Isiphethu Brand Identity — Case Study | Santi Universe",
-  "description": "Isiphethu Group Holdings brand identity and guidelines, with a blue visual system and six concept mockups for corporate and field applications.",
+  "description": "Isiphethu Group Holdings brand identity and guidelines, with a blue visual system and nine concept mockups for corporate and field applications.",
   "genre": "Brand Identity",
   "category": "Visual identity & brand guidelines",
   "tags": [
@@ -24,8 +24,11 @@
   "tint": "#152d4b",
   "cover": "reception.jpg",
   "reel": [
+    "site-entrance.jpg",
     "vehicle.jpg",
+    "water-sampling-kit.jpg",
     "stationery.jpg",
+    "visitor-pass.jpg",
     "report.jpg",
     "workwear.jpg",
     "mug.jpg"
@@ -174,6 +177,37 @@
             "src": "mug.jpg",
             "alt": "Isiphethu branded ceramic mug concepts",
             "caption": "Ceramic mugs · concept mockup"
+          }
+        ]
+      }
+    },
+    {
+      "label": "On site",
+      "heading": [
+        "Beyond the gate.",
+        "Into the field."
+      ],
+      "text": [
+        "At the entrance, the sign pairs the group name with a single arrow. On the visitor pass, a blue band makes the badge easy to recognise. The sample cooler carries the same mark into the field."
+      ],
+      "note": "These scenes were created with AI to illustrate proposed uses of the Isiphethu identity.",
+      "board": {
+        "layout": "three",
+        "images": [
+          {
+            "src": "site-entrance.jpg",
+            "alt": "Blue-edged Isiphethu sign with a directional arrow beside a site gate",
+            "caption": "Site entrance sign · Concept mockup"
+          },
+          {
+            "src": "visitor-pass.jpg",
+            "alt": "Isiphethu visitor badge on a navy lanyard beside a rolled drawing",
+            "caption": "Visitor pass · Concept mockup"
+          },
+          {
+            "src": "water-sampling-kit.jpg",
+            "alt": "Isiphethu sample cooler and two blue-capped bottles beside a water treatment tank",
+            "caption": "Water-sampling kit · Concept mockup"
           }
         ]
       }
