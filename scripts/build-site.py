@@ -170,8 +170,6 @@ def chapter(slug, n, ch):
         body += '<ul class="swatches">' + "".join(
             f'<li><span class="chip" style="background:{a(hx)}"></span><span>{t(nm)}</span><code>{t(hx)}</code></li>'
             for nm, hx in ch["swatches"]) + "</ul>"
-    if ch.get("note"):
-        body += f'<p class="case-note">{t(ch["note"])}</p>'
     if ch.get("links"):
         body += '<p class="case-links">' + "".join(
             f'<a class="btn btn--dark" href="{a(u)}" target="_blank" rel="noopener">{t(lbl)} <span class="arr" aria-hidden="true">↗</span></a>'
