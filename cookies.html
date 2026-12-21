@@ -9,7 +9,7 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
-    try { if (localStorage.getItem('santi-cookie-consent-v3') === 'accepted') gtag('consent', 'update', { analytics_storage: 'granted' }); } catch (e) {}
+    try { if (localStorage.getItem('santi-cookie-consent-v4') === 'accepted') gtag('consent', 'update', { analytics_storage: 'granted' }); } catch (e) {}
     gtag('js', new Date());
     gtag('config', 'G-2RPKK1TL21');
   </script>
@@ -35,9 +35,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap">
-  <link rel="stylesheet" href="assets/v3/v3.css?v=52">
-  <link rel="stylesheet" href="assets/v3/case.css?v=52">
-  <link rel="stylesheet" href="assets/v3/pages.css?v=52">
+  <link rel="stylesheet" href="assets/v3/v3.css?v=53">
+  <link rel="stylesheet" href="assets/v3/case.css?v=53">
+  <link rel="stylesheet" href="assets/v3/pages.css?v=53">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -226,23 +226,24 @@
     </header>
 
     <article class="legal">
-        <p class="legal-meta">Last updated: 1 October 2026</p>
+        <p class="legal-meta">Last updated: 21 December 2026</p>
         <h3>1. The short version</h3>
-        <p>santi.co.za does <strong>not</strong> use advertising cookies. We store a few small things in your browser to make the site work; they stay on your device and are never sent to us. Google Analytics runs in a restricted, cookie-free mode until you choose. Only if you choose <strong>Accept</strong> does it use cookies, and only then do we load Hotjar and show a location-aware message on our About page. If you choose <strong>Decline</strong>, no cookies are set, Hotjar and the location message never run, and Google Analytics stays in its restricted mode.</p>
+        <p>santi.co.za uses advertising cookies <strong>only if you choose Accept</strong>. We store a few small things in your browser to make the site work; they stay on your device and are never sent to us. Google Analytics runs in a restricted, cookie-free mode until you choose. Only if you choose <strong>Accept</strong> does it use cookies, and only then do we load Hotjar and the Meta Pixel and show a location-aware message on our About page. If you choose <strong>Decline</strong>, no cookies are set, Hotjar, the Meta Pixel and the location message never run, and Google Analytics stays in its restricted mode.</p>
 
         <h3>2. What cookies and browser storage are</h3>
-        <p>Cookies are small text files a website saves on your device. &ldquo;Local storage&rdquo; and &ldquo;session storage&rdquo; work in a similar way. We use browser storage for the essentials. Cookies are only set by Google Analytics and Hotjar, and only if you accept.</p>
+        <p>Cookies are small text files a website saves on your device. &ldquo;Local storage&rdquo; and &ldquo;session storage&rdquo; work in a similar way. We use browser storage for the essentials. Cookies are only set by Google Analytics, Hotjar and the Meta Pixel, and only if you accept.</p>
 
         <h3>3. What we use</h3>
         <table class="legal-table">
         <thead><tr><th>Name</th><th>What it does</th><th>Type and how long</th></tr></thead>
         <tbody>
-        <tr><td><strong>santi-cookie-consent-v3</strong></td><td>Remembers whether you accepted or declined optional features, so we don&rsquo;t ask again on every page.</td><td>Necessary &middot; local storage, until you clear it</td></tr>
+        <tr><td><strong>santi-cookie-consent-v4</strong></td><td>Remembers whether you accepted or declined optional features, so we don&rsquo;t ask again on every page.</td><td>Necessary &middot; local storage, until you clear it</td></tr>
         <tr><td><strong>santi-scroll:&lt;page&gt;</strong></td><td>Remembers where you were on a page, so the Back button returns you to the same spot after viewing a project.</td><td>Necessary &middot; session storage, deleted when you close the tab</td></tr>
         <tr><td><strong>santi-featured-seen</strong></td><td>Remembers which projects our homepage has already shown you, so each visit features ones you haven&rsquo;t seen yet.</td><td>Functional &middot; local storage, until you clear it</td></tr>
         <tr><td><strong>santi-featured-last</strong></td><td>Keeps the same featured projects on screen when you come back to the homepage with the Back button.</td><td>Functional &middot; session storage, deleted when you close the tab</td></tr>
         <tr><td><strong>_ga</strong> and <strong>_ga_2RPKK1TL21</strong></td><td>Google Analytics. Tell returning visitors apart and count page views, so we can see which pages are useful. Set only if you choose Accept.</td><td>Analytics &middot; cookies, up to 2 years</td></tr>
         <tr><td><strong>_hjSessionUser_2048719</strong> and <strong>_hjSession_2048719</strong></td><td>Hotjar. Recognise a visit so heatmaps and session recordings hold together. Set only if you choose Accept.</td><td>Analytics &middot; cookies, up to 1 year (user) and 30 minutes (session)</td></tr>
+        <tr><td><strong>_fbp</strong></td><td>Meta Pixel. Recognises your browser so Meta can measure whether our Facebook and Instagram ads led to a visit or an enquiry. Set only if you choose Accept.</td><td>Advertising &middot; cookie, up to 90 days</td></tr>
         </tbody>
         </table>
 
@@ -255,14 +256,17 @@
         <h3>6. Optional: Hotjar</h3>
         <p>Only if you choose <strong>Accept</strong>, we load Hotjar. It shows us how pages are used through heatmaps and session recordings: clicks, scrolling and mouse movement, along with your device and browser type and your country. What you type into our forms is never recorded. We use this to find and fix parts of the website that are confusing, never to identify you. Hotjar Ltd processes this information for us and stores it in the European Union. Nothing is loaded and no Hotjar cookies are set if you choose <strong>Decline</strong>.</p>
 
-        <h3>7. Other services</h3>
+        <h3>7. Optional: Meta Pixel (advertising)</h3>
+        <p>Only if you choose <strong>Accept</strong>, we load the Meta Pixel. It tells Meta (Facebook and Instagram) which pages you viewed and when you sent an enquiry form, along with your browser and device details and your IP address, so we can measure and improve our ads and show them to people who are likely to be interested. We never send what you type into our forms. Meta Platforms processes this information and may do so outside South Africa; Meta&rsquo;s own policies also apply to it. Nothing is loaded and no Meta cookie is set if you choose <strong>Decline</strong>.</p>
+
+        <h3>8. Other services</h3>
         <p>Our fonts load from Google Fonts, which receives your IP address but does not set cookies. If you follow a link to WhatsApp or a social network, that service&rsquo;s own cookie policy applies.</p>
 
-        <h3>8. Changing your choice</h3>
+        <h3>9. Changing your choice</h3>
         <p><button type="button" class="btn btn--dark" data-cookie-reset>Change my cookie choice</button></p>
-        <p>That button forgets your answer, removes the Google Analytics and Hotjar cookies and shows the banner again. You can also clear this site&rsquo;s data in your browser. You can also block or delete browser storage in your settings: see help for <a href="https://support.google.com/chrome/answer/95647">Chrome</a>, <a href="https://support.apple.com/en-za/guide/safari/sfri11471/mac">Safari</a>, <a href="https://support.mozilla.org/kb/cookies">Firefox</a> or <a href="https://support.microsoft.com/help/4027947">Edge</a>. The site still works if you block it; you will just see the banner again.</p>
+        <p>That button forgets your answer, removes the Google Analytics, Hotjar and Meta cookies and shows the banner again. You can also clear this site&rsquo;s data in your browser. You can also block or delete browser storage in your settings: see help for <a href="https://support.google.com/chrome/answer/95647">Chrome</a>, <a href="https://support.apple.com/en-za/guide/safari/sfri11471/mac">Safari</a>, <a href="https://support.mozilla.org/kb/cookies">Firefox</a> or <a href="https://support.microsoft.com/help/4027947">Edge</a>. The site still works if you block it; you will just see the banner again.</p>
 
-        <h3>9. Changes to this policy</h3>
+        <h3>10. Changes to this policy</h3>
         <p>If we add anything new, we will update this page and ask for your consent first where the law requires it.</p>
         <p class="legal-contact"><b>Questions?</b> See our <a href="privacy.html">Privacy Policy</a> or contact our Information Officer, Zuko Santi, at <a href="mailto:santi@santi.co.za">santi@santi.co.za</a> or <a href="tel:+27749939904">+27 74 993 9904</a>.</p>
     </article>
@@ -318,73 +322,27 @@
       <button type="button" class="modal__close" data-q-close aria-label="Close">✕</button>
       <span class="eyebrow">Get an estimate</span>
       <h2 id="quote-title">Tell us about your project<span class="star" aria-hidden="true">°</span></h2>
-      <p class="modal__sub">A few quick steps, then a fair estimate straight away.</p>
-      <div class="progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <p class="modal__sub">Two quick steps. We reply within one working day.</p>
+      <div class="progress" aria-hidden="true"><span></span><span></span></div>
 
       <form novalidate>
         <fieldset class="step">
-          <legend>What can we help with? Pick everything you need.</legend>
+          <legend>What do you need?</legend>
           <div class="chips">
-            <label class="chip"><input type="checkbox" name="service" value="Website"><span>Website</span></label>
-            <label class="chip"><input type="checkbox" name="service" value="Online store"><span>Online store</span></label>
-            <label class="chip"><input type="checkbox" name="service" value="Website copywriting"><span>Website copywriting</span></label>
-            <label class="chip"><input type="checkbox" name="service" value="Bookings or payments"><span>Bookings or payments</span></label>
-            <label class="chip"><input type="checkbox" name="service" value="Logo"><span>Logo</span></label>
-            <label class="chip"><input type="checkbox" name="service" value="Brand identity"><span>Full brand identity</span></label>
-            <label class="chip"><input type="checkbox" name="service" value="Stationery / social kit"><span>Stationery / social kit</span></label>
-            <label class="chip"><input type="checkbox" name="service" value="Graphic design"><span>Graphic design item</span></label>
-            <label class="chip"><input type="checkbox" name="service" value="Company profile"><span>Company profile</span></label>
-            <label class="chip"><input type="checkbox" name="service" value="AI solution"><span>AI chatbot / automation</span></label>
-            <label class="chip"><input type="checkbox" name="service" value="AEO"><span>AEO — get found by AI</span></label>
-            <label class="chip"><input type="checkbox" name="service" value="Hosting"><span>Hosting</span></label>
-            <label class="chip"><input type="checkbox" name="service" value="Website care plan"><span>Website care plan</span></label>
-            <label class="chip"><input type="checkbox" name="service" value="WordPress plugin"><span>WordPress plugin</span></label>
-            <label class="chip"><input type="checkbox" name="service" value="Not sure yet"><span>Not sure yet</span></label>
+            <label class="chip"><input type="checkbox" name="service" value="Website"><span>A website</span></label>
+            <label class="chip"><input type="checkbox" name="service" value="Graphic design"><span>Graphic design</span></label>
+            <label class="chip"><input type="checkbox" name="service" value="AI solution"><span>AI services</span></label>
+          </div>
+          <div class="fields">
+            <label class="field field--full">Anything to add?<textarea name="details" rows="2" maxlength="600" placeholder="Optional. e.g. A 5-page website for my salon"></textarea></label>
           </div>
         </fieldset>
         <fieldset class="step" hidden>
-          <legend>Rough budget?</legend>
-          <div class="chips">
-            <label class="chip"><input type="radio" name="budget" value="Under R5k"><span>Under R5k</span></label>
-            <label class="chip"><input type="radio" name="budget" value="R5k–R15k"><span>R5k–R15k</span></label>
-            <label class="chip"><input type="radio" name="budget" value="R15k–R30k"><span>R15k–R30k</span></label>
-            <label class="chip"><input type="radio" name="budget" value="R30k–R60k"><span>R30k–R60k</span></label>
-            <label class="chip"><input type="radio" name="budget" value="R60k–R100k"><span>R60k–R100k</span></label>
-            <label class="chip"><input type="radio" name="budget" value="R100k–R250k"><span>R100k–R250k</span></label>
-            <label class="chip"><input type="radio" name="budget" value="R250k+"><span>R250k+</span></label>
-            <label class="chip"><input type="radio" name="budget" value="Not sure"><span>Not sure yet</span></label>
-          </div>
-            <p class="budget-hint" aria-live="polite" hidden></p>
-        </fieldset>
-        <fieldset class="step" hidden>
-          <legend>When do you need it?</legend>
-          <div class="chips">
-            <label class="chip"><input type="radio" name="timeline" value="ASAP"><span>ASAP</span></label>
-            <label class="chip"><input type="radio" name="timeline" value="Within a month"><span>Within a month</span></label>
-            <label class="chip"><input type="radio" name="timeline" value="1–3 months"><span>1–3 months</span></label>
-            <label class="chip"><input type="radio" name="timeline" value="Flexible"><span>Flexible</span></label>
-          </div>
-        </fieldset>
-        <fieldset class="step step--assistant" hidden>
-          <legend>Let’s scope it together</legend>
-          <div class="assist">
-            <div class="assist__log" role="log" aria-live="polite"></div>
-            <div class="assist__quote" hidden></div>
-          </div>
-          <div class="assist__ask">
-            <label class="visually-hidden" for="assist-input">Your answer</label>
-            <textarea id="assist-input" rows="2" maxlength="1200" placeholder="Type your answer…"></textarea>
-            <button type="button" class="btn btn--dark" data-assist-send>Send</button>
-          </div>
-          <p class="assist__note">Our assistant estimates from our price list. Any estimate is subject to change once we’ve reviewed your project.</p>
-        </fieldset>
-        <fieldset class="step" hidden>
-          <legend>Where should we send your estimate?</legend>
+          <legend>Where should we send your quote?</legend>
           <div class="fields">
             <label class="field">Name<input name="name" type="text" autocomplete="name" required></label>
             <label class="field">Email<input name="email" type="email" autocomplete="email" required></label>
-            <label class="field field--full">Phone <span>(optional)</span><input name="phone" type="tel" autocomplete="tel" placeholder="071 234 5678"></label>
-            <label class="field field--full">Anything else we should know?<textarea name="details" placeholder="Goals, links, deadlines…"></textarea></label>
+            <label class="field field--full">Phone or WhatsApp <span>(optional, for the fastest reply)</span><input name="phone" type="tel" autocomplete="tel" placeholder="071 234 5678"></label>
           </div>
         </fieldset>
       </form>
@@ -412,6 +370,6 @@
   <div class="pblur" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
   <script src="assets/v3/universe.js?v=4"></script>
-  <script src="assets/v3/site.js?v=52"></script>
+  <script src="assets/v3/site.js?v=53"></script>
 </body>
 </html>

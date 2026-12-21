@@ -520,3 +520,5 @@ p { margin: 0; }
   .marquee__track { animation: none; }
   .js .reveal:not(.is-in) { transform: none; opacity: 1; }
 }
+/* quote pop-up: breathing room between the service chips and the optional note */
+.modal .chips + .fields{margin-top:20px}
