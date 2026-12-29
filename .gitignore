@@ -42,3 +42,10 @@ assets/imgs/projects/*/SERVICE-MOCKUPS.md
 
 # full-size originals of web images (local only)
 /originals/
+
+# Local working folders, never part of the site
+/output/
+/outputs/
+/generated_images/
+/tmp/
+/.impeccable/
