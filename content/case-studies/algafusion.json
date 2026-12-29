@@ -184,6 +184,53 @@
       }
     },
     {
+      "label": "Details of the stay",
+      "heading": [
+        "A key to the escape.",
+        "Room to explore."
+      ],
+      "text": [
+        "Six further concepts extend the identity into guest amenities, a dining menu, lodge wayfinding, a room key set, a safari picnic hamper and a terrace umbrella. Each brings the same emblem and palette into a different moment of the guest experience.",
+        "Amber glass, linen, textured card, leather, wicker and canvas give the applications a tactile character. Cream creates space for the mark, while green and orange connect the smallest details to the wider setting."
+      ],
+      "note": "These images were created with AI to visualise brand applications. They are concept presentations, not photographs of produced items or an operating property.",
+      "board": {
+        "layout": "two",
+        "images": [
+          {
+            "src": "guest-amenities-concept.jpg",
+            "alt": "Algafusion amber body wash and hand lotion bottles with cream labels, a matching soap carton and an embroidered towel",
+            "caption": "Guest amenities · Concept mockup"
+          },
+          {
+            "src": "dining-menu-concept.jpg",
+            "alt": "Algafusion forest-green linen menu with a cream logo panel and an ivory napkin wrapped in an orange branded band",
+            "caption": "Dining menu · Concept mockup"
+          },
+          {
+            "src": "wayfinding-concept.jpg",
+            "alt": "Algafusion cream and forest-green directional sign for reception, suites, dining and spa beside a wilderness lodge",
+            "caption": "Lodge wayfinding · Concept mockup"
+          },
+          {
+            "src": "room-key-concept.jpg",
+            "alt": "Algafusion cream room keycard and forest-green sleeve beside an orange leather key fob and Suite 08 card",
+            "caption": "Room key set · Concept mockup"
+          },
+          {
+            "src": "picnic-hamper-concept.jpg",
+            "alt": "Algafusion wicker picnic hamper with branded green enamel cups and cream flask in a golden wilderness setting",
+            "caption": "Safari picnic hamper · Concept mockup"
+          },
+          {
+            "src": "lodge-umbrella-concept.jpg",
+            "alt": "Algafusion cream terrace umbrella with orange trim and branded green cushion overlooking a wilderness landscape",
+            "caption": "Lodge terrace umbrella · Concept mockup"
+          }
+        ]
+      }
+    },
+    {
       "label": "The world of the brand",
       "heading": [
         "An invitation",

@@ -49,6 +49,30 @@ window.SANTI_CASE_STUDIES = [
         "alt": "Algafusion safari-vehicle concept with cream body, three-colour emblem and geometric patterned trim"
       },
       {
+        "src": "assets/imgs/projects/algafusion/guest-amenities-concept.jpg",
+        "alt": "Algafusion amber body wash and hand lotion bottles with cream labels, a matching soap carton and an embroidered towel"
+      },
+      {
+        "src": "assets/imgs/projects/algafusion/dining-menu-concept.jpg",
+        "alt": "Algafusion forest-green linen menu with a cream logo panel and an ivory napkin wrapped in an orange branded band"
+      },
+      {
+        "src": "assets/imgs/projects/algafusion/wayfinding-concept.jpg",
+        "alt": "Algafusion cream and forest-green directional sign for reception, suites, dining and spa beside a wilderness lodge"
+      },
+      {
+        "src": "assets/imgs/projects/algafusion/room-key-concept.jpg",
+        "alt": "Algafusion cream room keycard and forest-green sleeve beside an orange leather key fob and Suite 08 card"
+      },
+      {
+        "src": "assets/imgs/projects/algafusion/picnic-hamper-concept.jpg",
+        "alt": "Algafusion wicker picnic hamper with branded green enamel cups and cream flask in a golden wilderness setting"
+      },
+      {
+        "src": "assets/imgs/projects/algafusion/lodge-umbrella-concept.jpg",
+        "alt": "Algafusion cream terrace umbrella with orange trim and branded green cushion overlooking a wilderness landscape"
+      },
+      {
         "src": "assets/imgs/projects/algafusion/escape-campfire.jpg",
         "alt": "Algafusion brand presentation with a campfire, outdoor chairs and desert landscape under The Architecture of Escape headline"
       }
