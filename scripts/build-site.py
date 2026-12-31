@@ -356,7 +356,7 @@ def render_page(src, projects):
             {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in qa]})
     here = meta.get("current", f)
     return head(meta["title"], meta["description"], url, SITE + "assets/imgs/og-image.png", "website", schemas,
-                css=("case.css", "pages.css"), robots=meta.get("robots"),
+                css=("case.css", "pages.css", *meta.get("css", ())), robots=meta.get("robots"),
                 referrer=meta.get("referrer")) + f"""<body class="page-sub">
   <a class="skip-link" href="#main">Skip to content</a>
 

@@ -1,0 +1,61 @@
+<!--meta
+{
+  "file": "gaps.html",
+  "title": "Find the Gaps in Your Business | Santi Universe",
+  "description": "Answer 15 short questions and see how your business runs as a diagram, what is missing, and what to do each day, week and year.",
+  "crumb": "Find your gaps",
+  "css": ["gaps.css"],
+  "scripts": ["assets/js/gaps.js?v=1"]
+}
+-->
+    <header class="frame frame--dark page-hero page-hero--short on-dark">
+      <span class="eyebrow">Free tool</span>
+      <h1>Find the gaps<br>in your business<span class="star" aria-hidden="true">°</span></h1>
+      <p class="page-hero__lead">Answer 15 short questions. See how your business runs as one diagram, what is missing, and what to do on Monday, Tuesday and Wednesday.</p>
+    </header>
+
+    <section class="gap-wrap">
+      <form id="gap-form" class="gap-form" novalidate>
+        <div class="gap-progress"><label id="gap-count" for="gap-bar">Part 1 of 6</label><progress id="gap-bar" max="6" value="1"></progress></div>
+        <div id="gap-step"></div>
+        <p id="gap-error" class="gap-error" role="alert"></p>
+        <div class="gap-nav"><button type="button" id="gap-back" class="btn btn--ghost" hidden>Back</button><button type="submit" id="gap-next" class="btn btn--accent">Next</button></div>
+      </form>
+
+      <div id="gap-results" hidden>
+        <h2 class="h2" id="gap-title" tabindex="-1"></h2>
+        <div id="gap-tiles" class="gap-tiles"></div>
+        <ol id="gap-flow" class="gap-flow"></ol>
+        <p id="gap-tools" class="gap-tools"></p>
+
+        <div id="gap-top" class="gap-block">
+          <h2 class="h2">Close these first</h2>
+          <ol id="gap-top-list" class="gap-top"></ol>
+          <p id="gap-rest"></p>
+        </div>
+
+        <div id="gap-gate" class="gap-gate">
+          <h2 class="h2">Now turn it into a routine</h2>
+          <p>See what to do every day, on each day of the week, and on the dates a business owner should not miss.</p>
+          <form id="gap-email-form" novalidate>
+            <label for="gap-email">Your email</label>
+            <div class="gap-gate__row"><input type="email" id="gap-email" autocomplete="email" aria-describedby="gap-email-error" required><button type="submit" class="btn btn--dark">Show my routine</button></div>
+            <p id="gap-email-error" class="gap-error" role="alert"></p>
+            <label class="gap-check"><input type="checkbox" id="gap-optin"> <span>Yes, Santi Universe may email me business tips and offers. I can stop at any time.</span></label>
+            <p class="gap-small">We save your email and your results. We only email you if you tick the box. See our <a href="privacy.html">Privacy Policy</a>.</p>
+          </form>
+        </div>
+
+        <div id="gap-routine" class="gap-block" hidden>
+          <h2 class="h2" id="gap-routine-title" tabindex="-1">Your routine</h2>
+          <div class="gap-daily"><h3 id="gap-daily-title"></h3><ul id="gap-daily"></ul></div>
+          <h3>Owner, every week</h3>
+          <div id="gap-week" class="gap-week"></div>
+          <h3>Owner, on a date</h3>
+          <ul id="gap-dates" class="gap-dates"></ul>
+          <p class="gap-small">This is a general guide for South Africa, last checked on 31 December 2026. It is not tax or legal advice. Check your own dates with SARS, CIPC, the Compensation Fund, your municipality or your accountant.</p>
+          <div class="gap-nav"><button type="button" id="gap-print" class="btn btn--dark">Print or save as PDF</button><a class="btn btn--accent" href="contact.html">Get help closing my gaps</a></div>
+        </div>
+        <button type="button" id="gap-again" class="gap-again">Start again</button>
+      </div>
+    </section>
