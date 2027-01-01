@@ -30,7 +30,7 @@
         ["Cost per event", "Do you know what you made on each event after food, staff and travel?", "Write the costs next to the price for each event.", "Friday", "Add up slips and work out profit per event", 3],
         ["Rebook the client", "Do you contact past clients before their next event or season?", "Keep a list of clients and dates, and message them early.", "Thursday", "Message two past clients", 2]]]
     ] },
-    other: { label: "Another kind of business", stages: [
+    other: { label: "Any other business, such as services, trades or a shop", stages: [
       ["Find", [
         ["Know who you serve", "Can you say in one sentence who you help and with what?", "Write that sentence down and use it everywhere.", "Monday", "Choose the one message for this week", 2],
         ["Easy to find", "Can a new customer find you and contact you online?", "Show the same name, number and hours everywhere.", "Thursday", "Post one useful thing", 2],

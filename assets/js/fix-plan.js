@@ -50,6 +50,7 @@
     }).then(function (order) {
       if (!order || !PAY_LINK.test(order.payUrl)) throw new Error("no pay link");
       if (window.SantiTrack) window.SantiTrack("begin_checkout", { currency: "ZAR", value: 850 });
+      try { sessionStorage.setItem("fix-plan-email", email.value.trim()); } catch (e) {} // shown on the thank-you page
       window.location.assign(order.payUrl);
     }).catch(function () {
       btn.disabled = false;

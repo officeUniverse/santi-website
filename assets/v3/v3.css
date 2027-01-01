@@ -522,3 +522,7 @@ p { margin: 0; }
 }
 /* quote pop-up: breathing room between the service chips and the optional note */
 .modal .chips + .fields{margin-top:20px}
+.later{list-style:none;margin:20px 0 0;padding:0;text-align:left}
+.later li{padding:12px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink-2)}
+.later a,.done--later .estimate__note a{color:var(--brand);text-decoration:underline}
+.later a{display:block;font-weight:600}

@@ -40,13 +40,13 @@
       <h1>Payment<br>received<span class="star" aria-hidden="true">°</span></h1>
 
       <p class="paid__lead" data-for="plan" hidden>
-        Thank you. Your Website &amp; AI Fix Plan is paid in full, and we are starting on it now.
+        Thank you. Your R850 Website &amp; AI Fix Plan is paid in full, and we are starting on it now.
       </p>
 
       <ol class="paid__steps" data-for="plan" hidden>
         <li>
           <strong>Check your email</strong>
-          <span>Your receipt is on its way. It shows the date your plan will arrive.</span>
+          <span>Your receipt is on its way<span id="paid-email"></span>. It shows the date your plan will arrive.</span>
         </li>
         <li>
           <strong>Get your plan within 3 working days</strong>
@@ -100,5 +100,9 @@
       // The pay page adds ?plan=1 for a Fix Plan, which is paid in full and needs no brief.
       if (new URLSearchParams(location.search).get("plan") === "1") {
         document.querySelectorAll("[data-for]").forEach(function (el) { el.hidden = el.dataset.for !== "plan"; });
+        try { // so a mistyped address is noticed
+          var to = sessionStorage.getItem("fix-plan-email");
+          if (to) document.getElementById("paid-email").textContent = " to " + to;
+        } catch (e) {}
       }
     </script>

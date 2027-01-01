@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content" / "case-studies"
 PAGES = ROOT / "content" / "pages"
 SITE = "https://santi.co.za/"
-V = "v=53"  # cache stamp for v3.css / case.css / pages.css / site.js
+V = "v=55"  # cache stamp for v3.css / case.css / pages.css / site.js
 
 
 def t(s):  # text node
@@ -322,7 +322,6 @@ def render_index(projects):
         <button type="button" data-filter="all" aria-pressed="true">All</button>
         <button type="button" data-filter="branding" aria-pressed="false">Brand identity</button>
         <button type="button" data-filter="web" aria-pressed="false">Websites</button>
-        <button type="button" data-filter="wordpress" aria-pressed="false">WordPress plugins</button>
       </div>
     </header>
     <div class="cards">{cards}

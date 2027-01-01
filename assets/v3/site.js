@@ -146,20 +146,20 @@
     }
   }
 
-  /* ---------- quote modal (two short steps: what you need, then where to send the quote) ---------- */
+  /* ---------- quote modal (what you need, when, a short chat with the assistant, then where to send the quote) ---------- */
   var modal = $("#quote");
   if (modal) {
     var form = $("form", modal), steps = $$(".step", modal), bars = $$(".progress span", modal);
     var back = $("[data-q-back]", modal), next = $("[data-q-next]", modal), msg = $(".form-msg", modal);
     var done = $(".done", modal), navRow = $(".modal__nav", modal), prog = $(".progress", modal);
-    var i = 0, lastFocus = null;
+    var i = 0, lastFocus = null, card = $(".modal__card", modal), cold = $(".done--later", modal);
 
     var picked = function (name) { return $$('input[name="' + name + '"]:checked', form).map(function (x) { return x.value; }); };
     // Once-off starting prices shown on the thank-you screen (monthly items left out on purpose)
     var SERVICE_MIN = { "Website": 7000, "Graphic design": 850, "AI solution": 6000 };
     var rand = function (n) { return "R" + n.toLocaleString("en-ZA"); };
     var showEstimate = function (services) {
-      var box = $(".estimate", done), lines = $(".estimate__lines", done);
+      var box = $(".done > .estimate", modal), lines = $(".estimate__lines", box);
       if (!box || !lines) return;
       var row = function (k, v, cls) {
         var d = document.createElement("div"); if (cls) d.className = cls;
@@ -177,25 +177,219 @@
       if (total && services.length > 1) row("Starting from", rand(total), "estimate__total");
       box.hidden = false;
     };
+    /* ---- project assistant (n8n + Claude): asks what they want, how far along they are and their budget, then estimates. The n8n job decides heat: hot, warm or not-ready ---- */
+    var ASSIST_URL = "https://n8n.santi.co.za/webhook/santi-project-assistant";
+    var aStep = $(".step--assistant", form);
+    var assist = { started: false, turns: [], status: null, quote: null, heat: "", budget: 0, summary: "", busy: false, failed: false, removed: [], conv: "", gen: 0 };
+    var aLog = $(".assist__log", aStep), aQuote = $(".assist__quote", aStep), aAsk = $(".assist__ask", aStep);
+    var aInput = $("#assist-input", aStep), aSend = $("[data-assist-send]", aStep);
+    // Next shows once there is an estimate to send, or the assistant is unavailable
+    var canGo = function () { return assist.failed || !!(assist.quote && assist.quote.lines.length); };
+    // with an estimate on screen, Next becomes the "let's work" button
+    // on the chat step the button is always visible, but locked until there is an estimate (or the assistant is down)
+    var paintNext = function () {
+      var onAssist = steps[i] === aStep, ready = onAssist && canGo() && !assist.busy;
+      next.hidden = false;
+      next.disabled = onAssist && !ready;
+      next.title = next.disabled ? "Available once you have an estimate" : "";
+      next.classList.toggle("btn--celebrate", ready && !!assist.quote);
+      var cold = onAssist && assist.heat === "not-ready";
+      if (cold) next.classList.remove("btn--celebrate");
+      next.innerHTML = cold ? 'See free ways to start <span class="arr">→</span>'
+        : onAssist && !(assist.failed && !assist.quote) ? 'Ready to start <span class="arr">→</span>'
+        : i === steps.length - 1 ? 'Get my quote <span class="arr">→</span>' : 'Next <span class="arr">→</span>';
+    };
+    var syncNext = paintNext;
+    // a big pop from the button, then side cannons; pieces flutter down slowly (time-based, so 120 Hz screens aren't faster)
+    var confetti = function (fromEl) {
+      if (reduce) return;
+      var c = document.createElement("canvas"), x = c.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var W = window.innerWidth, H = window.innerHeight, r = fromEl.getBoundingClientRect();
+      c.className = "confetti"; c.width = W * dpr; c.height = H * dpr; x.scale(dpr, dpr);
+      document.body.appendChild(c);
+      var cols = ["#173B9A", "#08BECC", "#FFD147", "#FFD147", "#03707A", "#F4F7F8"], bits = [], R = Math.random;
+      var burst = function (ox, oy, n, dir, spread, vmin, vmax, delay) {
+        for (var k = 0; k < n; k++) {
+          var a = dir + (R() - .5) * spread, v = vmin + R() * (vmax - vmin), kind = R();
+          bits.push({ x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, delay: delay,
+            w: kind < .2 ? 4 : 8 + R() * 7, h: kind < .2 ? 14 + R() * 8 : 5 + R() * 4, round: kind > .85,
+            rot: R() * 6.3, vr: (R() - .5) * .2, flip: R() * 6.3, vf: .05 + R() * .1, sway: R() * 6.3,
+            life: 4500 + R() * 2000, c: cols[k % cols.length] });
+        }
+      };
+      var bx = r.left + r.width / 2, by = r.top + r.height / 2, up = -Math.PI / 2;
+      burst(bx, by, 160, up, 1.5, 22, 38, 0);
+      burst(-10, H + 10, 100, up + .5, .45, 30, 46, 250);           // bottom-left cannon
+      burst(W + 10, H + 10, 100, up - .5, .45, 30, 46, 250);        // bottom-right cannon
+      var t0 = performance.now(), last = t0;
+      var tick = function (t) {
+        var f = Math.min((t - last) / 16.67, 3), el = t - t0, alive = 0; last = t;
+        x.clearRect(0, 0, W, H);
+        bits.forEach(function (b) {
+          var age = el - b.delay;
+          if (age < 0) { alive++; return; }
+          if (age > b.life || b.y > H + 40) return;
+          alive++;
+          var drag = Math.pow(.955, f);
+          b.vx *= drag; b.vy = b.vy * drag + .1 * f;                   // quick pop, then a slow float (~2px/frame)
+          b.x += (b.vx + Math.sin(b.sway + age / 380) * .9) * f; b.y += b.vy * f;
+          b.rot += b.vr * f; b.flip += b.vf * f;
+          x.globalAlpha = Math.min(1, (b.life - age) / 700);
+          x.save(); x.translate(b.x, b.y); x.rotate(b.rot); x.scale(1, Math.cos(b.flip)); x.fillStyle = b.c;
+          if (b.round) { x.beginPath(); x.arc(0, 0, b.w / 2, 0, 6.3); x.fill(); } else x.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);
+          x.restore();
+        });
+        if (alive) requestAnimationFrame(tick); else c.remove();
+      };
+      requestAnimationFrame(tick);
+    };
+    var bubble = function (who, text, extra) {
+      var b = document.createElement("div");
+      b.className = "assist__msg assist__msg--" + who + (extra ? " " + extra : "");
+      b.textContent = text; // textContent: model and visitor text never become markup
+      aLog.appendChild(b); aLog.scrollTop = aLog.scrollHeight;
+      // bring the new message into view inside the pop-up (it can sit above the estimate card)
+      b.scrollIntoView({ block: who === "bot" ? "start" : "nearest", behavior: reduce ? "auto" : "smooth" });
+      return b;
+    };
+    var quoteCard = function (q, intoEl, note, onRemove) {
+      intoEl.textContent = "";
+      var box = document.createElement("div"); box.className = "estimate";
+      var h = document.createElement("h4"); h.textContent = "Your estimate"; box.appendChild(h);
+      var dl = document.createElement("dl"); dl.className = "estimate__lines"; box.appendChild(dl);
+      var row = function (k, v, cls, gets, line) {
+        var d = document.createElement("div"); if (cls) d.className = cls;
+        var dt = document.createElement("dt"); dt.textContent = k;
+        if (gets) { var g = document.createElement("span"); g.className = "estimate__gets"; g.textContent = "You get: " + gets; dt.appendChild(g); }
+        var dd = document.createElement("dd"); dd.textContent = v;
+        d.appendChild(dt); d.appendChild(dd);
+        if (line && onRemove && !isRush(line)) { // the rush fee follows the date they chose
+          var x = document.createElement("button"); x.type = "button"; x.className = "estimate__rm";
+          x.setAttribute("aria-label", "Remove " + k); x.title = "Remove"; x.textContent = "×";
+          x.addEventListener("click", function () { onRemove(line); });
+          d.appendChild(x);
+        }
+        dl.appendChild(d);
+      };
+      var range = function (a, b) { return a === b ? rand(a) : rand(a) + " – " + rand(b); };
+      q.lines.filter(function (l) { return !l.monthly; }).forEach(function (l) { row(l.item, range(l.min, l.max), "", l.includes, l); });
+      if (q.total_max) row("Once-off total", range(q.total_min, q.total_max), "estimate__total");
+      q.lines.filter(function (l) { return l.monthly; }).forEach(function (l) { row(l.item, range(l.min, l.max) + " / month", "estimate__meta", l.includes, l); });
+      var p = document.createElement("p"); p.className = "estimate__note";
+      p.textContent = note || "Estimate only — subject to change once we’ve reviewed your project.";
+      box.appendChild(p); intoEl.appendChild(box); intoEl.hidden = false;
+    };
+    var sum = function (ls, monthly, k) { return ls.filter(function (l) { return l.monthly === monthly; }).reduce(function (s, l) { return s + l[k]; }, 0); };
+    // the visitor drops a line: totals recompute here, and the assistant is told on the next message
+    var isRush = function (l) { return /^rush/i.test(l.item); };
+    var removeLine = function (line) {
+      var q = assist.quote;
+      q.lines = q.lines.filter(function (l) { return l !== line; });
+      var work = q.lines.filter(function (l) { return !isRush(l); });
+      q.lines.filter(isRush).forEach(function (l) { l.min = Math.round(sum(work, false, "min") * 0.2); l.max = Math.round(sum(work, false, "max") * 0.2); });
+      q.lines = q.lines.filter(function (l) { return !isRush(l) || l.max; });
+      q.total_min = sum(q.lines, false, "min"); q.total_max = sum(q.lines, false, "max");
+      assist.removed.push(line.item);
+      track("assistant_remove");
+      if (q.lines.length) {
+        quoteCard(q, aQuote, null, removeLine);
+        // a smaller project may now be within reach; same rule as src/core/leadheat.js
+        if (assist.heat === "not-ready" && assist.budget >= q.total_min * 0.6) assist.heat = "warm";
+      }
+      else {
+        assist.quote = null; assist.heat = ""; aQuote.hidden = true; aQuote.textContent = "";
+        bubble("bot", "That was the last item, so there is no estimate now. What would you like instead?");
+      }
+      syncNext();
+    };
+    var resetAssistant = function () {
+      assist.gen++;
+      assist.started = false; assist.turns = []; assist.status = null; assist.quote = null; assist.heat = ""; assist.summary = ""; assist.busy = false;
+      assist.failed = false; assist.removed = []; assist.conv = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      aLog.textContent = ""; aQuote.hidden = true; aQuote.textContent = "";
+      aAsk.hidden = false; aInput.value = ""; aInput.placeholder = "Type your answer…";
+    };
+    var callAssistant = function () {
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 45000);
+      var req = fetch(ASSIST_URL, {
+        method: "POST", headers: { "Content-Type": "application/json" }, signal: ctrl ? ctrl.signal : undefined,
+        body: JSON.stringify({ services: picked("service"), details: form.details.value.trim(), timeline: picked("timeline")[0], page: location.href, turns: assist.turns,
+          conv: assist.conv, removed: assist.removed, estimate: assist.quote ? assist.quote.lines.map(function (l) { return l.item; }) : [] })
+      }).then(function (r) { return r.json(); });
+      req.then(function () { clearTimeout(timer); }, function () { clearTimeout(timer); });
+      return req;
+    };
+    var askAssistant = function (req) {
+      if (assist.busy) return;
+      assist.busy = true; aSend.disabled = true; aInput.disabled = true; syncNext();
+      var gen = assist.gen, thinking = bubble("bot", "Thinking…", "is-thinking");
+      (req || callAssistant()).then(function (res) {
+        if (gen !== assist.gen) return; // conversation was reset meanwhile
+        thinking.remove();
+        if (!res || typeof res.reply !== "string") throw new Error("bad reply");
+        bubble("bot", res.reply);
+        if (!res.ok) { aAsk.hidden = true; assist.failed = true; return; }
+        assist.turns.push({ role: "assistant", content: res.reply });
+        assist.status = res.status; assist.summary = res.summary || "";
+        track("assistant_reply", { status: res.status });
+        if (res.status === "quoted" && res.quote) {
+          assist.quote = res.quote; assist.heat = res.heat || "warm"; assist.budget = res.budget || 0; quoteCard(res.quote, aQuote, null, removeLine);
+          aInput.placeholder = "Add something, or ask about the estimate…";
+        }
+      }).catch(function () {
+        if (gen !== assist.gen) return;
+        thinking.remove();
+        bubble("bot", "Sorry, the assistant isn’t available right now. You can still send us your details and we’ll reply within one working day.");
+        aAsk.hidden = true; assist.failed = true;
+      }).then(function () {
+        if (gen !== assist.gen) return;
+        assist.busy = false; aSend.disabled = false; aInput.disabled = false; syncNext();
+        if (!aAsk.hidden) aInput.focus({ preventScroll: true });
+      });
+    };
+    var startAssistant = function () { resetAssistant(); assist.started = true; assist.key = formKey(); askAssistant(); };
+    var formKey = function () { return JSON.stringify([picked("service"), picked("timeline"), form.details.value.trim()]); };
+    aSend.addEventListener("click", function () {
+      var text = aInput.value.trim().slice(0, 1200);
+      if (!text || assist.busy) return;
+      bubble("you", text); assist.turns.push({ role: "user", content: text }); aInput.value = "";
+      askAssistant();
+    });
+    aInput.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); aSend.click(); } });
+    var estimateText = function () {
+      if (!assist.quote) return "";
+      var q = assist.quote, out = ["", "— Assistant estimate (subject to change) —"];
+      q.lines.forEach(function (l) { out.push("• " + l.item + ": " + rand(l.min) + " – " + rand(l.max) + (l.monthly ? " / month" : "") + (l.includes ? " (includes " + l.includes + ")" : "")); });
+      out.push("Once-off total: " + rand(q.total_min) + " – " + rand(q.total_max));
+      if (assist.summary) out.push("", "Assistant summary: " + assist.summary);
+      out.push("", "Conversation:");
+      assist.turns.forEach(function (t) { out.push((t.role === "user" ? "Client: " : "Assistant: ") + t.content.replace(/\s+/g, " ").slice(0, 600)); });
+      return out.join("\n");
+    };
+
     var show = function (n) {
       i = n;
       steps.forEach(function (s, k) { s.hidden = k !== i; });
       bars.forEach(function (b, k) { b.classList.toggle("is-on", k <= i); });
       back.disabled = i === 0;
-      next.hidden = false;
-      next.innerHTML = i === steps.length - 1 ? 'Get my quote <span class="arr">→</span>' : 'Next <span class="arr">→</span>';
+      var onAssist = steps[i] === aStep;
+      card.classList.toggle("is-chat", onAssist); // the chat scrolls on its own; answer box and buttons stay put
+      paintNext();
       say(msg, "");
+      if (onAssist && (!assist.started || assist.key !== formKey())) startAssistant(); // keep the chat unless an earlier answer changed
       var f = $("input, textarea", steps[i]); if (f) f.focus({ preventScroll: true });
     };
     var check = function () {
       if (i === 0 && !picked("service").length) { say(msg, "Pick at least one so we know where to start.", "err"); return false; }
+      if (i === 1 && !picked("timeline").length) { say(msg, "Choose when you want it. A rough idea is fine.", "err"); return false; }
       return true;
     };
 
     var open = function () {
       track("quote_start");
       lastFocus = document.activeElement;
-      form.reset(); form.hidden = false; done.hidden = true; navRow.hidden = false; prog.hidden = false;
+      form.reset(); form.hidden = false; done.hidden = true; cold.hidden = true; resetAssistant(); navRow.hidden = false; prog.hidden = false;
       modal.classList.add("is-open"); modal.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
       show(0);
@@ -219,9 +413,20 @@
         else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
       }
     });
-    back.addEventListener("click", function () { if (i > 0) show(i - 1); });
+    back.addEventListener("click", function () {
+      if (i > 0) show(i - 1);
+    });
+    var finish = function (screen) {
+      card.classList.remove("is-chat");
+      form.hidden = true; navRow.hidden = true; prog.hidden = true; screen.hidden = false;
+      $("h3", screen).focus();
+    };
     next.addEventListener("click", function () {
       if (!check()) return;
+      if (steps[i] === aStep && assist.heat === "not-ready") { // free help instead; no contact details are taken
+        track("quote_not_ready"); finish(cold); return;
+      }
+      if (steps[i] === aStep && assist.quote) { track("assistant_accept"); confetti(next); }
       if (i < steps.length - 1) { show(i + 1); return; }
       var em = validateEmail(form.email.value, { businessOnly: false });
       if (!form.name.value.trim()) { say(msg, "Please tell us your name.", "err"); form.name.focus(); return; }
@@ -233,18 +438,19 @@
       postLead({
         type: "quote",
         name: form.name.value.trim(), email: em.value, phone: ph.value,
-        subject: "Quote — " + services.join(", "),
-        message: form.details.value.trim() || "(no extra details)",
-        estimate_min: null, estimate_max: null, assistant_summary: "",
-        services: services, budget: "Not asked", timeline: "Not asked",
+        subject: (assist.heat ? assist.heat.toUpperCase() + ": " : "") + "Quote — " + services.join(", "),
+        message: (form.details.value.trim() || "(no extra details)") + "\nWants it: " + picked("timeline")[0] + estimateText(),
+        heat: assist.heat, services: services, timeline: picked("timeline")[0],
         page: location.href, submittedAt: new Date().toISOString()
       }).then(function () {
-        track("generate_lead", { lead_type: "quote" });
-        var slot = $(".done__quote", done); if (slot) slot.hidden = true;
-        showEstimate(services);
+        track("generate_lead", { lead_type: "quote", heat: assist.heat || "unknown" });
+        // a separate signal, so adverts can look for more people like the ready ones
+        if (assist.heat === "hot" && typeof window.fbq === "function") window.fbq("trackCustom", "HotLead");
+        var own = $(".done__quote", done), starting = $(".done > .estimate", modal);
+        if (assist.quote) { quoteCard(assist.quote, own); starting.hidden = true; }
+        else { own.hidden = true; showEstimate(services); }
         say(msg, "");
-        form.hidden = true; navRow.hidden = true; prog.hidden = true; done.hidden = false;
-        $("h3", done).focus();
+        finish(done);
       }).catch(function () {
         say(msg, "That didn't send. Please email santi@santi.co.za.", "err");
       }).finally(function () { next.disabled = false; });
@@ -393,7 +599,7 @@
       e.preventDefault();
       var out = $("#santi-contact-msg"), btn = $("button[type=submit]", cForm);
       var field = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; };
-      if (!field("full-name") || !field("subject") || !field("message")) { say(out, "Please fill in your name, subject and message.", "err"); return; }
+      if (!field("full-name") || !field("subject") || !field("message")) { say(out, "Please fill in your name, email, subject and message.", "err"); return; }
       var em = validateEmail(field("email"));
       if (!em.ok) { say(out, em.msg, "err"); return; }
       var ph = validatePhone(field("phone"), false); // optional, but must be real if given
