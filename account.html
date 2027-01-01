@@ -362,6 +362,11 @@
       .acc-slots button:hover { border-color: var(--gold); }
       .acc-slots button[aria-pressed="true"] { background: var(--gold); color: var(--ink); border-color: var(--gold);
                                                font-weight: 700; }
+      .acc-kind { border: 0; margin: 0 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; }
+      .acc-kind legend { padding: 0; margin-bottom: .4rem; font-weight: 600; }
+      .acc-kind label { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; cursor: pointer; }
+      .acc-kind input { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--turquoise, #08BECC); }
+      #acc-rates { margin-bottom: .9rem; }
       .acc-requests { list-style: none; margin: 1.25rem 0 0; padding: 0; max-width: 40rem; }
       .acc-requests li { padding: .65rem 0; border-top: 1px solid var(--night-line); font-size: .92rem; }
       .acc-requests small { display: block; color: var(--night-muted); font-size: .78rem; }
@@ -639,11 +644,16 @@
         </div>
 
         <div class="acc-tool" id="tool-ask">
-          <h3>Ask for something</h3>
-          <p class="acc-muted" id="acc-rates"></p>
+          <h3>Report a problem, or ask for something</h3>
           <form id="acc-ask-form">
+            <fieldset class="acc-kind">
+              <legend>What is it?</legend>
+              <label><input type="radio" name="acc-kind" value="problem"> Something is broken</label>
+              <label><input type="radio" name="acc-kind" value="extra" checked> I want something added</label>
+            </fieldset>
+            <p class="acc-muted" id="acc-rates"></p>
             <div class="acc-q" style="margin-bottom:.8rem">
-              <label for="acc-ask-subject">What do you need?</label>
+              <label for="acc-ask-subject" id="acc-ask-label">What do you need?</label>
               <input id="acc-ask-subject" type="text" maxlength="140" placeholder="Add a blog section">
             </div>
             <div class="acc-q" style="margin-bottom:.9rem">
@@ -795,6 +805,6 @@
 
   <script src="assets/v3/universe.js?v=4"></script>
   <script src="assets/v3/site.js?v=56"></script>
-  <script src="assets/js/account.js?v=10"></script>
+  <script src="assets/js/account.js?v=11"></script>
 </body>
 </html>

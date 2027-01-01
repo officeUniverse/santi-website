@@ -263,7 +263,9 @@
     help.appendChild(make("span", "acc-num", "+"));
     help.appendChild(make("strong", "", "Something else?"));
     var asked = ((state.current && state.current.requests) || []).length;
-    help.appendChild(make("small", "", asked ? asked + " request" + (asked === 1 ? "" : "s") + " open" : "Ask or book a call"));
+    var broken = ((state.current && state.current.problems) || []).filter(function (p) { return p.status !== "Fixed"; }).length;
+    help.appendChild(make("small", "", broken ? broken + " problem" + (broken === 1 ? "" : "s") + " reported"
+      : asked ? asked + " request" + (asked === 1 ? "" : "s") + " open" : "Report a problem, ask or book a call"));
     help.addEventListener("click", function () { selectTab(HELP); });
     strip.appendChild(help);
     updateArrows();
@@ -1086,10 +1088,32 @@
   });
 
   /* -------------------------------------------------------------- asking tool */
+  function askKind() { return document.querySelector("input[name=acc-kind]:checked").value; }
+  function renderKind() {
+    var problem = askKind() === "problem";
+    el("acc-ask-label").textContent = problem ? "What is wrong?" : "What do you need?";
+    el("acc-ask-subject").placeholder = problem ? "The contact form does not send" : "Add a blog section";
+    el("acc-ask-detail").placeholder = problem ? "Which page, what you did, and what you saw" : "";
+    el("acc-rates").textContent = problem ? "Santi gets a message as soon as you send this."
+      : (state.current && state.current.rates && state.current.rates.message) || "";
+  }
+  all("input[name=acc-kind]").forEach(function (input) { input.addEventListener("change", renderKind); });
+
   function renderAsk(data) {
-    el("acc-rates").textContent = (data.rates && data.rates.message) || "";
+    // After handover, a problem is the likelier reason to be here.
+    if (state.kindFor !== data.id) {
+      state.kindFor = data.id;
+      document.querySelector("input[name=acc-kind][value=" + (data.finished ? "problem" : "extra") + "]").checked = true;
+    }
+    renderKind();
     var list = el("acc-requests");
     list.innerHTML = "";
+    (data.problems || []).forEach(function (problem) {
+      var li = make("li");
+      li.appendChild(document.createTextNode("Problem: " + problem.subject));
+      li.appendChild(make("small", "", problem.status + (problem.reported ? ". Reported " + pretty(problem.reported) : "")));
+      list.appendChild(li);
+    });
     (data.requests || []).forEach(function (request) {
       var li = make("li");
       li.appendChild(document.createTextNode(request.subject));
@@ -1103,15 +1127,17 @@
     event.preventDefault();
     var note = el("acc-ask-note");
     var subject = (el("acc-ask-subject").value || "").trim();
-    if (!subject) { note.textContent = "Say what you need, even roughly."; return; }
+    var kind = askKind();
+    if (!subject) { note.textContent = kind === "problem" ? "Say what is wrong, even roughly." : "Say what you need, even roughly."; return; }
     note.textContent = "Sending…";
-    post("/account/ask", { project: state.current.id, subject: subject, detail: (el("acc-ask-detail").value || "").trim() }, true)
+    post("/account/ask", { kind: kind, project: state.current.id, subject: subject, detail: (el("acc-ask-detail").value || "").trim() }, true)
       .then(function (answer) {
         if (!answer || answer.ok !== true) { note.textContent = (answer && answer.error) || "That did not send."; return; }
         el("acc-ask-subject").value = "";
         el("acc-ask-detail").value = "";
         openProject(state.current.id, { push: false, keep: HELP }).then(function () {
-          el("acc-ask-note").textContent = "Sent. Santi has it and will come back to you before anything starts.";
+          el("acc-ask-note").textContent = kind === "problem" ? "Sent. Santi has been told and will reply to you."
+            : "Sent. Santi has it and will come back to you before anything starts.";
         });
       });
   });
