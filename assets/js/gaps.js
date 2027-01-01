@@ -192,6 +192,7 @@
         message: "Marketing emails: " + (optIn ? "yes" : "no") + ". Employs people: " + state.staffA + ". Registered company: " + state.companyA + ". Uses: " + (state.tools.filter(Boolean).join(", ") || "not said") +
           ". Gaps: " + (result.gaps.map(function (p) { return p.name + " (" + STATUS[p.status].toLowerCase() + ")"; }).join("; ") || "none"),
         summary: c.yes + " in place, " + c.some + " half done, " + c.no + " missing",
+        ad: window.SantiAdvert && window.SantiAdvert(),
         page: location.origin + location.pathname, submittedAt: new Date().toISOString()
       })
     }).catch(function () {});

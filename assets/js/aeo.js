@@ -268,7 +268,8 @@
       summary: report.score + "/100 (" + report.grade + ") · " +
         (s.pass || 0) + " pass / " + (s.warn || 0) + " warn / " + (s.fail || 0) + " fail",
       issues: fails.concat(warns).join("; "),
-      page: location.href,
+      ad: window.SantiAdvert && window.SantiAdvert(),
+      page: location.origin + location.pathname,
       submittedAt: new Date().toISOString()
     };
     // Fire-and-forget — never block showing the user their results

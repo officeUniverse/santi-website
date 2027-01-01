@@ -43,7 +43,7 @@
     fetch(ORDER_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: val("fp-name"), email: email.value, website: url, phone: phone.value, startNow: true, company: val("fp-company") })
+      body: JSON.stringify({ name: val("fp-name"), email: email.value, website: url, phone: phone.value, startNow: true, ad: window.SantiAdvert && window.SantiAdvert(), company: val("fp-company") })
     }).then(function (r) {
       if (!r.ok) throw new Error("status " + r.status);
       return r.json();

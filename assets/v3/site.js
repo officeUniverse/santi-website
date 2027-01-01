@@ -67,6 +67,23 @@
   var WEBHOOK = window.SANTI_LEAD_WEBHOOK || "https://n8n.santi.co.za/webhook/santi-leads";
   window.SANTI_LEAD_WEBHOOK = WEBHOOK;
 
+  /* ---------- which advert brought them ----------
+     The link's own utm words, kept in session storage until the tab closes and sent only with a
+     form they submit. Nothing identifies the person: the click id itself is never kept. */
+  var AD_KEY = "santi-advert";
+  (function () {
+    var q = new URLSearchParams(location.search), ad = {};
+    ["source", "medium", "campaign", "content"].forEach(function (k) {
+      var v = (q.get("utm_" + k) || "").trim().slice(0, 80);
+      if (v && v.indexOf("{{") < 0) ad[k] = v; // Meta leaves {{campaign.name}} unfilled in previews
+    });
+    if (q.has("fbclid")) ad.click = "meta";
+    if (Object.keys(ad).length) try { sessionStorage.setItem(AD_KEY, JSON.stringify(ad)); } catch (e) {}
+  })();
+  window.SantiAdvert = function () { // used by aeo.js, gaps.js and fix-plan.js
+    try { return JSON.parse(sessionStorage.getItem(AD_KEY)) || undefined; } catch (e) { return undefined; }
+  };
+
   /* ---------- "is this real?" validators (same rules as v2) ---------- */
   var FAKE = ["test", "example", "fake", "demo", "sample", "asdf", "none", "noemail", "nomail", "xxx", "abc", "qwerty"];
   var DISPOSABLE = ["mailinator", "yopmail", "guerrillamail", "tempmail", "temp-mail", "10minutemail", "trashmail",
@@ -104,6 +121,7 @@
   window.SantiValidate = { email: validateEmail, phone: validatePhone };
 
   function postLead(data) {
+    data.ad = window.SantiAdvert();
     return fetch(WEBHOOK, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
       .then(function (r) { if (!r.ok) throw new Error("status " + r.status); return r; });
   }
@@ -314,7 +332,7 @@
       var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 45000);
       var req = fetch(ASSIST_URL, {
         method: "POST", headers: { "Content-Type": "application/json" }, signal: ctrl ? ctrl.signal : undefined,
-        body: JSON.stringify({ services: picked("service"), details: form.details.value.trim(), timeline: picked("timeline")[0], page: location.href, turns: assist.turns,
+        body: JSON.stringify({ services: picked("service"), details: form.details.value.trim(), timeline: picked("timeline")[0], page: location.origin + location.pathname, turns: assist.turns,
           conv: assist.conv, removed: assist.removed, estimate: assist.quote ? assist.quote.lines.map(function (l) { return l.item; }) : [] })
       }).then(function (r) { return r.json(); });
       req.then(function () { clearTimeout(timer); }, function () { clearTimeout(timer); });
@@ -441,7 +459,7 @@
         subject: (assist.heat ? assist.heat.toUpperCase() + ": " : "") + "Quote — " + services.join(", "),
         message: (form.details.value.trim() || "(no extra details)") + "\nWants it: " + picked("timeline")[0] + estimateText(),
         heat: assist.heat, services: services, timeline: picked("timeline")[0],
-        page: location.href, submittedAt: new Date().toISOString()
+        page: location.origin + location.pathname, submittedAt: new Date().toISOString()
       }).then(function () {
         track("generate_lead", { lead_type: "quote", heat: assist.heat || "unknown" });
         // a separate signal, so adverts can look for more people like the ready ones
@@ -608,7 +626,7 @@
       postLead({
         type: "contact", name: field("full-name"), email: em.value, phone: ph.value,
         subject: field("subject"), message: field("message"),
-        page: location.href, submittedAt: new Date().toISOString()
+        page: location.origin + location.pathname, submittedAt: new Date().toISOString()
       }).then(function () {
         track("generate_lead", { lead_type: "contact" });
         say(out, "Thank you! Your message is on its way — we'll reply within one business day.", "ok");
