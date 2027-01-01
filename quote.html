@@ -249,20 +249,20 @@
       <p id="quote-status" class="quote__fine">Loading your quote…</p>
 
       <div id="quote-body" hidden>
-        <p class="quote__hello">Hi <span id="quote-customer"></span></p>
+        <p class="quote__hello" id="quote-hello">Hi <span id="quote-customer"></span></p>
         <h1 class="quote__title" id="quote-title"></h1>
 
         <table class="quote__lines"><tbody id="quote-lines"></tbody></table>
 
         <div class="quote__sum quote__sum--total"><span>Total</span><span id="quote-total"></span></div>
         <div class="quote__sum quote__sum--deposit">
-          <span>To start — 50% deposit</span><span id="quote-deposit"></span>
+          <span id="quote-due">To start — 50% deposit</span><span id="quote-deposit"></span>
         </div>
 
         <a id="quote-pay" class="btn btn--accent quote__pay" href="#" rel="noreferrer">Pay the deposit</a>
 
         <p class="quote__fine">
-          Paid securely through Payfast. The balance is invoiced at handover.
+          Paid securely through Payfast. <span id="quote-balance">The balance is invoiced at handover.</span>
           This link expires on <span id="quote-expires"></span> — if the scope changes we will send a
           new quote and this one stops working.
         </p>
@@ -377,6 +377,6 @@
 
   <script src="assets/v3/universe.js?v=4"></script>
   <script src="assets/v3/site.js?v=53"></script>
-  <script src="assets/js/quote.js?v=1"></script>
+  <script src="assets/js/quote.js?v=2"></script>
 </body>
 </html>

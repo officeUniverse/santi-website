@@ -1,0 +1,128 @@
+<!--meta
+{
+  "file": "fix-plan.html",
+  "title": "Website & AI Fix Plan — R850 | Santi Universe",
+  "description": "A written plan of what to fix first on your website, plus a 20-minute call. R850 once, taken off any bigger job you book with Santi Universe.",
+  "crumb": "Website & AI Fix Plan",
+  "faq": true,
+  "scripts": ["assets/js/fix-plan.js?v=2"]
+}
+-->
+    <style>
+      /* Layout for the sample plan and price only; everything else is v3.css / pages.css. */
+      .plan-sample { margin: 0 var(--gutter) clamp(56px, 8vw, 110px); padding: clamp(24px, 4vw, 56px); border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+      .plan-sample__label { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--teal-ink); }
+      .plan-sample ol { list-style: none; margin: 18px 0 0; padding: 0; }
+      .plan-sample li { display: grid; grid-template-columns: 8rem minmax(0, 1.2fr) minmax(0, 1.6fr); gap: 8px 28px; padding: 22px 0; border-top: 1px solid var(--line); }
+      .plan-sample b { font-weight: 600; color: var(--brand); }
+      .plan-sample h3 { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; }
+      .plan-sample p { color: var(--ink-2); }
+      .plan-price { font-size: clamp(52px, 6vw, 88px); line-height: 1; letter-spacing: -0.05em; font-weight: 500; }
+      .plan-info ul { margin: 22px 0 0; padding: 0; list-style: none; }
+      .plan-info li { padding: 14px 0; border-top: 1px solid var(--night-line); }
+      .plan-fine { margin-top: 18px; font-size: 14px; color: var(--ink-2); max-width: 60ch; }
+      .plan-fine a { color: var(--brand); text-decoration: underline; }
+      .plan-tick { display: flex; gap: 10px; align-items: flex-start; margin: 20px 0; }
+      .plan-tick input { width: 20px; height: 20px; flex: none; margin-top: 2px; accent-color: var(--brand); }
+      .plan-trap { position: absolute; left: -9999px; }
+      #order { scroll-margin-top: 90px; }
+      #sample-title { scroll-margin-top: 150px; }
+      @media (max-width: 760px) { .plan-sample li { grid-template-columns: 1fr; } }
+    </style>
+    <header class="frame frame--dark page-hero on-dark">
+      <canvas class="page-hero__universe" data-universe="interactive" data-shape="icon" data-cx=".76" data-cy=".52" data-cx-mobile=".7" data-cy-mobile=".26" data-radius=".6" aria-hidden="true"></canvas>
+      <span class="eyebrow">Website &amp; AI Fix Plan</span>
+      <h1>Know what<br>to fix first<span class="star" aria-hidden="true">°</span></h1>
+      <p class="page-hero__lead">We go through your website and write you a plan, in plain English, of what to fix and in what order. Then we talk it through on a 20-minute call. R850 once, and we take it off any bigger job you book with us.</p>
+      <div class="page-hero__jump"><a href="#order">Get my plan</a><a href="#sample-title">See a sample</a></div>
+    </header>
+
+    <section class="why" aria-labelledby="get-title">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">What you get</span>
+          <h2 class="h2" id="get-title">A plan you<br>can use</h2>
+        </div>
+      </div>
+      <div class="why__grid">
+        <div class="reveal"><h3>We look at your site</h3><p>How it works on a phone, how clear your offer is, how easy it is to contact you, and how well AI search can read it.</p></div>
+        <div class="reveal"><h3>You get it in writing</h3><p>Within 3 working days of your payment: a list of fixes in order, with the reason for each. Do them yourself, hand them to your own developer, or ask us.</p></div>
+        <div class="reveal"><h3>We talk it through</h3><p>A 20-minute call to answer your questions, so you know what to do next and what can wait.</p></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="sample-title">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Sample</span>
+          <h2 class="h2" id="sample-title">What a plan<br>looks like</h2>
+        </div>
+      </div>
+      <div class="plan-sample">
+        <p class="plan-sample__label">Made-up example, not a real client</p>
+        <ol>
+          <li><b>Fix first</b><h3>Your phone number is only in the footer</h3><p>People on a phone have to scroll the whole page to call you. Put a call button at the top.</p></li>
+          <li><b>Fix next</b><h3>Your services are inside an image</h3><p>AI search and Google may not be able to read them. Type them out as normal text.</p></li>
+          <li><b>Can wait</b><h3>Your blog has not been updated</h3><p>It is not costing you enquiries right now. Come back to it once the first two are done.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="contact" id="order" aria-label="Order your Fix Plan">
+      <form class="contact__form" id="fix-plan-form" novalidate>
+        <h2>Get my Fix Plan</h2>
+        <div class="fields">
+          <label class="field">Name*<input type="text" id="fp-name" placeholder="Your name" autocomplete="name" required></label>
+          <label class="field">Email*<input type="email" id="fp-email" placeholder="you@company.com" autocomplete="email" required></label>
+          <label class="field">Website*<input type="text" id="fp-url" placeholder="yourwebsite.com" autocomplete="url" inputmode="url" required></label>
+          <label class="field">Phone or WhatsApp (optional)<input type="tel" id="fp-phone" placeholder="071 234 5678" autocomplete="tel"></label>
+        </div>
+        <label class="plan-tick"><input type="checkbox" id="fp-start"> <span>Please start right away. I understand I can’t cancel once you have started.</span></label>
+        <p class="plan-trap" aria-hidden="true"><label>Leave this empty <input type="text" id="fp-company" tabindex="-1" autocomplete="off"></label></p>
+        <div class="contact__submit">
+          <button type="submit" class="btn btn--accent">Continue to payment · R850 <span class="arr" aria-hidden="true">→</span></button>
+          <p class="form-msg" id="fp-msg" role="status"></p>
+        </div>
+        <p class="plan-fine">You pay on Payfast’s secure page. By ordering you agree to our <a href="terms.html">Terms</a>. See our <a href="privacy.html">Privacy Policy</a> for how we use your details.</p>
+      </form>
+      <aside class="contact__info on-dark plan-info">
+        <p class="plan-price">R850</p>
+        <p>Once. No monthly fee.</p>
+        <ul>
+          <li>A written list of fixes, in order, within 3 working days</li>
+          <li>A 20-minute call</li>
+          <li>R850 off any bigger job</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">FAQ</span>
+          <h2 class="h2" id="faq-title">Before<br>you buy</h2>
+        </div>
+      </div>
+      <div class="faq__list">
+        <details class="faq__item reveal">
+          <summary>How is this different from the free AEO check?</summary>
+          <div class="faq__a"><p>The <a href="aeo.html">free check</a> is automatic and looks at how well AI search can read your site. The Fix Plan is written for your business. It also covers how your site works for customers, and tells you what to do first.</p></div>
+        </details>
+        <details class="faq__item reveal">
+          <summary>When do I get my plan?</summary>
+          <div class="faq__a"><p>Within 3 working days of your payment. Weekends and South African public holidays don’t count. We arrange the 20-minute call once you have the plan.</p></div>
+        </details>
+        <details class="faq__item reveal">
+          <summary>Does the R850 include doing the fixes?</summary>
+          <div class="faq__a"><p>No. It covers the plan and the call. If you want us to do the work, we will quote you separately and take the R850 off a bigger job.</p></div>
+        </details>
+        <details class="faq__item reveal">
+          <summary>I don’t have a website yet. Is this for me?</summary>
+          <div class="faq__a"><p>Not yet. The plan reviews a website you already have. If you need a new one, <a href="contact.html" data-quote>ask for a quote</a> instead.</p></div>
+        </details>
+        <details class="faq__item reveal">
+          <summary>Can I cancel?</summary>
+          <div class="faq__a"><p>We start as soon as you pay, so you can’t cancel after that. The form asks you to agree to this before you order. Our cancellation rules are in our <a href="terms.html">Terms</a>.</p></div>
+        </details>
+      </div>
+    </section>

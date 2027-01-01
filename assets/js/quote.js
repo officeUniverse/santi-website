@@ -39,6 +39,12 @@
 
     elStatus.textContent = "";
     text("quote-customer", quote.customer);
+    document.getElementById("quote-hello").hidden = !quote.customer;
+    if (quote.full) {
+      text("quote-due", "To pay");
+      text("quote-pay", "Pay now");
+      text("quote-balance", "There is nothing more to pay after this.");
+    }
     text("quote-title", quote.title || "Your quote");
     text("quote-total", money(quote.grandTotal));
     text("quote-deposit", money(quote.depositAmount));

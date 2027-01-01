@@ -15,19 +15,19 @@
   </script>
   <!-- /Google tag -->
   <title>Payment received | Santi Universe</title>
-  <meta name="description" content="Your deposit has been received.">
+  <meta name="description" content="Your payment has been received.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
   <link rel="canonical" href="https://santi.co.za/paid.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Santi Universe">
   <meta property="og:title" content="Payment received | Santi Universe">
-  <meta property="og:description" content="Your deposit has been received.">
+  <meta property="og:description" content="Your payment has been received.">
   <meta property="og:url" content="https://santi.co.za/paid.html">
   <meta property="og:image" content="https://santi.co.za/assets/imgs/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Payment received | Santi Universe">
-  <meta name="twitter:description" content="Your deposit has been received.">
+  <meta name="twitter:description" content="Your payment has been received.">
   <meta name="twitter:image" content="https://santi.co.za/assets/imgs/og-image.png">
   <meta name="theme-color" content="#0d2466">
   <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -252,12 +252,33 @@
       <span class="eyebrow">Payfast</span>
       <h1>Payment<br>received<span class="star" aria-hidden="true">°</span></h1>
 
-      <p class="paid__lead">
+      <p class="paid__lead" data-for="plan" hidden>
+        Thank you. Your Website &amp; AI Fix Plan is paid in full, and we are starting on it now.
+      </p>
+
+      <ol class="paid__steps" data-for="plan" hidden>
+        <li>
+          <strong>Check your email</strong>
+          <span>Your receipt is on its way. It shows the date your plan will arrive.</span>
+        </li>
+        <li>
+          <strong>Get your plan within 3 working days</strong>
+          <span>We go through your website and email you what to fix, in order, with the reason
+          for each.</span>
+        </li>
+        <li>
+          <strong>Talk it through</strong>
+          <span>We arrange a 20-minute call once you have the plan. Until then there is nothing
+          you need to do.</span>
+        </li>
+      </ol>
+
+      <p class="paid__lead" data-for="deposit">
         Your deposit is in and your project exists on our board. Nothing else is needed from
         you to confirm it — you are booked.
       </p>
 
-      <ol class="paid__steps">
+      <ol class="paid__steps" data-for="deposit">
         <li>
           <strong>Check your email now</strong>
           <span>Your receipt is on its way, and it carries a private link to your project
@@ -283,12 +304,17 @@
       <p class="paid__human">
         You have not been handed over to a robot. Santi reads every reply — email
         <a href="mailto:santi@santi.co.za">santi@santi.co.za</a> any time. If your receipt has
-        not arrived within ten minutes, reply to your quote email and it gets sorted the same
-        day.
+        not arrived within ten minutes, email us and it gets sorted the same working day.
       </p>
 
       <p style="margin-top:2.5rem"><a class="btn btn--accent" href="/">Back to santi.co.za</a></p>
     </section>
+    <script>
+      // The pay page adds ?plan=1 for a Fix Plan, which is paid in full and needs no brief.
+      if (new URLSearchParams(location.search).get("plan") === "1") {
+        document.querySelectorAll("[data-for]").forEach(function (el) { el.hidden = el.dataset.for !== "plan"; });
+      }
+    </script>
   </main>
 
   <!-- footer -->
