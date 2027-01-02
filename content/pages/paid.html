@@ -39,6 +39,25 @@
       <span class="eyebrow">Payfast</span>
       <h1>Payment<br>received<span class="star" aria-hidden="true">°</span></h1>
 
+      <p class="paid__lead" data-for="monthly" hidden>
+        Thank you. Your first month is paid and your monthly service is set up.
+      </p>
+
+      <ol class="paid__steps" data-for="monthly" hidden>
+        <li>
+          <strong>Check your email</strong>
+          <span>It shows your next payment date, and has the button to change your card.</span>
+        </li>
+        <li>
+          <strong>Nothing to do each month</strong>
+          <span>Payfast charges the same card every month and emails you a receipt.</span>
+        </li>
+        <li>
+          <strong>Want to stop?</strong>
+          <span>Email us. It is 30 days’ written notice, and we stop the card payments for you.</span>
+        </li>
+      </ol>
+
       <p class="paid__lead" data-for="plan" hidden>
         Thank you. Your R850 Website &amp; AI Fix Plan is paid in full, and we are starting on it now.
       </p>
@@ -97,9 +116,11 @@
       <p style="margin-top:2.5rem"><a class="btn btn--accent" href="/">Back to santi.co.za</a></p>
     </section>
     <script>
-      // The pay page adds ?plan=1 for a Fix Plan, which is paid in full and needs no brief.
-      if (new URLSearchParams(location.search).get("plan") === "1") {
-        document.querySelectorAll("[data-for]").forEach(function (el) { el.hidden = el.dataset.for !== "plan"; });
+      // The pay page adds ?plan=1 for a Fix Plan, and ?monthly=1 for a monthly payment. Neither needs a brief.
+      var paidFor = new URLSearchParams(location.search);
+      paidFor = paidFor.get("plan") === "1" ? "plan" : paidFor.get("monthly") === "1" ? "monthly" : "";
+      if (paidFor) {
+        document.querySelectorAll("[data-for]").forEach(function (el) { el.hidden = el.dataset.for !== paidFor; });
         try { // so a mistyped address is noticed
           var to = sessionStorage.getItem("fix-plan-email");
           if (to) document.getElementById("paid-email").textContent = " to " + to;

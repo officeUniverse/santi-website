@@ -71,7 +71,12 @@
     elStatus.textContent = "";
     text("quote-customer", quote.customer);
     document.getElementById("quote-hello").hidden = !quote.customer;
-    if (quote.full) {
+    if (quote.monthly) {
+      document.querySelector(".quote__sum--total").style.display = "none"; // the line below says it
+      text("quote-due", "To pay today, then every month");
+      text("quote-pay", "Set up monthly payment");
+      text("quote-balance", "Payfast charges the same card on this day every month. To cancel, give us 30 days’ written notice.");
+    } else if (quote.full) {
       text("quote-due", "To pay");
       text("quote-pay", "Pay now");
       text("quote-balance", "There is nothing more to pay after this.");
