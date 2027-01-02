@@ -131,7 +131,7 @@
   function track(name, params) {
     if (typeof window.gtag === "function") window.gtag("event", name, params || {});
     // Meta Pixel exists only after the visitor accepts cookies; the free AEO check is not counted as a sales lead
-    if (name === "generate_lead" && params && (params.lead_type === "quote" || params.lead_type === "contact") && typeof window.fbq === "function") window.fbq("track", "Lead");
+    if (name === "generate_lead" && params && (params.lead_type === "quote" || params.lead_type === "contact" || params.lead_type === "call") && typeof window.fbq === "function") window.fbq("track", "Lead");
   }
   window.SantiTrack = track; // used by aeo.js
   document.addEventListener("click", function (e) {

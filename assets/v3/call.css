@@ -1,0 +1,23 @@
+/* call.html only. The frame, form and side panel come from pages.css */
+.call-times { border: 0; margin: 0; padding: 0; min-width: 0; }
+.call-times legend { padding: 0; margin-bottom: 10px; font-size: clamp(26px, 2.6vw, 38px); letter-spacing: -0.035em; font-weight: 500; line-height: 1.1; }
+.call-note { color: var(--muted); font-size: 15px; line-height: 1.45; }
+.call-note a { text-decoration: underline; }
+#call-days { display: grid; gap: 10px; margin-top: 20px; }
+.call-day { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding-top: 10px; border-top: 1px solid var(--line); }
+.call-day b { font-size: 18px; font-weight: 500; }
+.call-day div { display: flex; gap: 8px; }
+.call-day label { position: relative; cursor: pointer; }
+.call-day input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.call-day span { display: block; min-width: 88px; padding: 12px 16px; border: 1px solid var(--brand); border-radius: 12px; text-align: center; font-size: 17px; color: var(--brand); }
+.call-day label:hover span { background: var(--paper-2); }
+.call-day input:checked + span { background: var(--brand); color: #fff; }
+.call-day input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
+#call-more { margin-top: 18px; }
+#call-details { margin-top: 36px; }
+#call-details .call-note { margin-top: 18px; }
+#call-done p { margin-bottom: 16px; font-size: 19px; line-height: 1.45; }
+.call-day[hidden] { display: none; }
+#call-done h2, .call-times, #call-details input, #call-details textarea { scroll-margin-top: 140px; }
+#call-done h2:focus { outline: none; }
+@media (max-width: 560px) { .call-day b { flex-basis: 100%; } }
